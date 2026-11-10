@@ -19,18 +19,28 @@ The policy repository is
 are in root `rulebook/`. The authenticated identity must have read access.
 Review and record the consumed Git revision for reproducibility.
 
-Use the installed release's documented JSON configuration for remote rulebook
-binding. The [CLI configuration reference](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/cli-commands#configure-the-cli)
-documents user settings at `~/.modernize/config.json` and repository settings
-at `.github/modernize/config.json`, with environment settings taking precedence
-over user settings, then repository settings. Keep personal configuration and
-authentication outside Git.
+Add the documented `portfolio_url` setting to the consuming repository's
+`.github/modernize/config.json`, merging it with existing settings:
 
-Those general configuration scopes do not establish the property name for
-remote rulebook binding. Verify that property and its availability in the
-installed release before adding a URL; do not infer a key or treat successful
-JSON parsing as evidence that the CLI loaded the policies. No obsolete
-feature-flag or environment-based rulebook setup is prescribed here.
+```json
+{
+  "portfolio_url": "https://github.com/nishanil/caldova-modernize-rulebook"
+}
+```
+
+The [rulebook configuration guide](https://github.com/puicchan/azure-dev-docs-pr/blob/c9c54c5781cd638519097af91ae35652624f8f83/articles/github-copilot-app-modernization/modernization-agent/rulebooks.md#use-a-configuration-file)
+documents this property and repository scope without a rulebook feature flag.
+The [CLI configuration reference](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/cli-commands#configure-the-cli)
+also documents user settings at `~/.modernize/config.json`. Environment
+settings take precedence over user settings, then repository settings; remove
+obsolete rulebook overrides from the launching process. Keep personal
+configuration and authentication outside Git.
+
+The CLI automatically supplies configured rulebook context during planning;
+no extra rulebook option is needed on `modernize plan create`. Review the
+generated plan, compliance report and rulebook metadata to establish actual
+consumption. Successful JSON parsing or a CLI help command alone does not
+prove that the CLI fetched and applied these policies.
 
 Keep application assessments, source mappings, business invariants, target
 decisions and execution scope in the application's planning inputs. Apply
