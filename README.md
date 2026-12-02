@@ -69,8 +69,9 @@ a newly generated revision; the failed check below does not establish one.
 
 The policy repository is
 `https://github.com/nishanil/caldova-modernize-rulebook`; the policy documents
-are in root `rulebook/`. The authenticated identity must have read access.
-Review and record the consumed Git revision for reproducibility.
+are in root `rulebook/`. This repository is public for read access; publishing
+changes requires write permission. Review and record the consumed Git revision
+for reproducibility.
 
 Add the documented `portfolio_url` setting to the consuming repository's
 `.github/modernize/config.json`, merging it with existing settings:
